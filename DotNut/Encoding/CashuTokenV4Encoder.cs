@@ -94,7 +94,7 @@ public class CashuTokenV4Encoder : ICashuTokenEncoder, ICBORToFromConverter<Cash
                         .Values.SelectMany(proofSet =>
                         {
                             if (
-                                !KeysetId.TryParse(
+                                !KeysetId.TryParseSupported(
                                     Convert
                                         .ToHexString(proofSet["i"].GetByteString())
                                         .ToLowerInvariant(),

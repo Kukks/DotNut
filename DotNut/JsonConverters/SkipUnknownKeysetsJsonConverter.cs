@@ -41,7 +41,7 @@ public class SkipUnknownKeysetsJsonConverter : JsonConverterFactory
                 element.ValueKind == JsonValueKind.Object
                 && TryGetId(element, options, out var id)
                 && id.ValueKind == JsonValueKind.String
-                && !KeysetId.TryParse(id.GetString(), out _)
+                && !KeysetId.TryParseSupported(id.GetString(), out _)
             )
             {
                 continue;

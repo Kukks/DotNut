@@ -68,6 +68,22 @@ public class KeysetId : IEquatable<KeysetId>, IEqualityComparer<KeysetId>
         return keysetId is not null;
     }
 
+    internal static bool TryParseSupported(string? id, out KeysetId? keysetId)
+    {
+        if (TryParse(id, out keysetId) && IsSupportedVersion(id!))
+        {
+            return true;
+        }
+        keysetId = null;
+        return false;
+    }
+
+    // base64 ids carry no version byte, and may start with any characters
+    private static bool IsSupportedVersion(string id) =>
+        id.Length == 12
+        || id.StartsWith("00", StringComparison.Ordinal)
+        || id.StartsWith("01", StringComparison.Ordinal);
+
     private static bool IsValidLength(string id) =>
         id.Length == 66 // full length keysetId v2
         || id.Length == 16 // keysetId v1 or keysetId v2 short

@@ -87,6 +87,8 @@ class MeltQuoteBuilder : IMeltQuoteBuilder
             var outputsAmount = Utils.CalculateNumberOfBlankOutputs((ulong)quote.FeeReserve);
             var amounts = Enumerable.Repeat(1UL, outputsAmount).ToList();
             this._blankOutputs = await this._wallet.CreateOutputs(amounts, this._unit, ct);
+            // NUT-08: blank outputs must carry amount 0
+            this._blankOutputs.ForEach(o => o.BlindedMessage.Amount = 0);
         }
         return new MeltHandlerBolt11(_wallet, quote, _blankOutputs, _privKeys, _htlcPreimage);
     }
@@ -119,6 +121,8 @@ class MeltQuoteBuilder : IMeltQuoteBuilder
             var outputsAmount = Utils.CalculateNumberOfBlankOutputs((ulong)quote.FeeReserve);
             var amounts = Enumerable.Repeat(1UL, outputsAmount).ToList();
             this._blankOutputs = await this._wallet.CreateOutputs(amounts, this._unit, ct);
+            // NUT-08: blank outputs must carry amount 0
+            this._blankOutputs.ForEach(o => o.BlindedMessage.Amount = 0);
         }
         return new MeltHandlerBolt12(_wallet, quote, _blankOutputs, _privKeys, _htlcPreimage);
     }

@@ -57,9 +57,12 @@ public static class Utils
 
         var count = CalculateNumberOfBlankOutputs(amount);
 
-        // Amount is set for 1, they're blank. Mint will automatically set their amount and sign each by pk corresponding to value
+        // CreateOutputs only accepts amounts the keyset has a key for, so create them with 1 and blank them after.
+        // Mint will automatically set their amount and sign each by pk corresponding to value
         var amounts = Enumerable.Repeat((ulong)1, count).ToList();
-        return CreateOutputs(amounts, keysetId, keys, mnemonic, counter);
+        var outputs = CreateOutputs(amounts, keysetId, keys, mnemonic, counter);
+        outputs.ForEach(o => o.BlindedMessage.Amount = 0);
+        return outputs;
     }
 
     /// <summary>
